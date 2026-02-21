@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramadan Full App | Yusufmtech</title>
+<style>
+body{margin:0;font-family:Arial;background:linear-gradient(135deg,#0a66c2,#00c6ff);color:#fff;text-align:center}
+.container{padding:8px}
+.card{background:#fff;color:#000;padding:10px;margin:6px auto;border-radius:12px;max-width:420px;position:relative}
+.time{font-size:18px;color:#0a66c2;font-weight:bold}
+button{background:#0a66c2;color:#fff;border:none;padding:8px;border-radius:6px;margin:4px}
+.countdown{position:absolute;top:8px;right:10px;color:red;font-weight:bold}
+table{width:100%;border-collapse:collapse}
+td,th{border:1px solid #ccc;padding:4px}
+#progressBar{width:100%}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🌙 Ramadan App with full Quran recitation</h1>
+<p>premium app created by Yusufmtech</p>
+<!-- SUHOOR --><div class="card">
+<h3>🌄 Suhoor Closing</h3>
+<div id="suhoorTime" class="time">05:17</div>
+<div id="suhoorCountdown" class="countdown"></div>
+</div><!-- IFTAR --><div class="card">
+<h3>🌙 Iftar Time</h3>
+<div id="iftarTime" class="time">18:18</div>
+<div id="iftarCountdown" class="countdown"></div>
+</div><!-- RAMADAN DATE --><div class="card">
+<h3>📅 Ramadan Date</h3>
+<div id="ramadanDate"></div>
+</div><!-- DAILY DUA --><div class="card">
+<h3>🤲 دعاء اليوم</h3>
+<div id="dailyDua" style="font-size:20px;line-height:1.8;text-align:center"></div>
+</div><!-- DAILY RAMADAN ROUTINE --><div class="card">
+<h3>🕌 Ramadan Daily Routine</h3>
+<div id="routine" style="text-align:left;font-size:14px;line-height:1.6">
+🌙 Sleep: 10:00pm<br>
+⏰ Wake up: 3:00am<br>
+🤲 Tahajjud: 3:30am - 4:15am<br>
+📖 Quran Study: 4:15am - 4:35am<br>
+🙏 Dua Time: 4:35am - 4:45am<br>
+🍽 Suhoor: 4:45am - 5:17am<br>
+🕌 Fajr Prayer: On time<br>
+📿 Morning Azkar: Until 6:30am<br>
+💼 Prepare for day: Until 7:00am<br>
+☀️ Duha Prayer: 9:00am - 11:30am<br>
+🎧 Listen Quran: Anytime<br>
+🕌 Zuhr Prayer + Azkar<br>
+🕌 Asr Prayer + Evening Azkar<br>
+🌇 Iftar + Maghrib Prayer<br>
+🌙 Isha + Taraweeh<br>
+🧠 Reflection after Taraweeh<br>
+💖 Charity (Sadaqah)
+</div>
+</div><!-- 30 DAYS RAMADAN TIMETABLE --><div class="card">
+<h3>📅 30 Days Timetable</h3>
+<table id="ramadanTable">
+<tr><th>Day</th><th>Fajr</th><th>Maghrib</th></tr>
+</table>
+</div><!-- QURAN PLAYER --><div class="card">
+<h3>📖 Quran Recitation (Sheikh Mishari Rashid Alafasy)</h3>
+<div id="surahName">Loading...</div>
+<audio id="audio" controls></audio>
+<br>
+<button onclick="prev()">⏮ Prev</button>
+<button onclick="playSurah()">▶ Play</button>
+<button onclick="next()">Next ⏭</button>
+<input type="range" id="progressBar" value="0">
+</div><!-- DONATION --><div class="card">
+<h3>❤️ Donation</h3>
+Opay:9079309582<br>
+name:Muhammad
+</div></div><script>
+// Ramadan date
+let start=new Date(2026,1,18);
+let today=new Date();
+let day=Math.floor((today-start)/(1000*60*60*24))+1;
+if(day<1) day=1;
+if(day>30) day=30;
+document.getElementById("ramadanDate").innerText=day+" Ramadan";
+
+// Countdown function
+function timeObj(t){let p=t.split(":");let d=new Date();d.setHours(p[0]);d.setMinutes(p[1]);return d;}
+function countdown(target,id){let now=new Date();let diff=target-now;if(diff<0) diff+=86400000;let h=Math.floor(diff/3600000);let m=Math.floor(diff%3600000/60000);let s=Math.floor(diff%60000/1000);document.getElementById(id).innerText=h+":"+m+":"+s;}
+let suhoorTime=timeObj("05:17");
+let iftarTime=timeObj("18:18");
+setInterval(()=>{countdown(suhoorTime,"suhoorCountdown");countdown(iftarTime,"iftarCountdown");},1000);
+
+// Daily Dua
+let duas=[
+"اللهم إنك عفو تحب العفو فاعف عني",
+"رب اغفر لي",
+"اللهم ارزقني الجنة",
+"يا مقلب القلوب ثبت قلبي على دينك",
+"رب اشرح لي صدري"
+];
+document.getElementById("dailyDua").innerText=duas[day%duas.length];
+
+// Fill 30-day table
+let table=document.getElementById("ramadanTable");
+for(let i=1;i<=30;i++){
+  let row=table.insertRow();
+  row.insertCell().innerText=i;
+  row.insertCell().innerText="05:17";
+  row.insertCell().innerText="18:18";
+}
+
+// Quran recitation
+const surahs=["Al-Fatiha","Al-Baqarah","Aal-Imran","An-Nisa","Al-Maidah","Al-Anam","Al-Araf","Al-Anfal","At-Tawbah","Yunus","Hud","Yusuf","Ar-Rad","Ibrahim","Al-Hijr","An-Nahl","Al-Isra","Al-Kahf","Maryam","Ta-Ha","Al-Anbiya","Al-Hajj","Al-Muminun","An-Nur","Al-Furqan","Ash-Shuara","An-Naml","Al-Qasas","Al-Ankabut","Ar-Rum","Luqman","As-Sajdah","Al-Ahzab","Saba","Fatir","Ya-Sin","As-Saffat","Sad","Az-Zumar","Ghafir","Fussilat","Ash-Shura","Az-Zukhruf","Ad-Dukhan","Al-Jathiyah","Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf","Adh-Dhariyat","At-Tur","An-Najm","Al-Qamar","Ar-Rahman","Al-Waqiah","Al-Hadid","Al-Mujadila","Al-Hashr","Al-Mumtahanah","As-Saff","Al-Jumuah","Al-Munafiqun","At-Taghabun","At-Talaq","At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqah","Al-Maarij","Nuh","Al-Jinn","Al-Muzzammil","Al-Muddaththir","Al-Qiyamah","Al-Insan","Al-Mursalat","An-Naba","An-Naziat","Abasa","At-Takwir","Al-Infitar","Al-Mutaffifin","Al-Inshiqaq","Al-Buruj","At-Tariq","Al-Ala","Al-Ghashiyah","Al-Fajr","Al-Balad","Ash-Shams","Al-Layl","Ad-Duha","Ash-Sharh","At-Tin","Al-Alaq","Al-Qadr","Al-Bayyinah","Az-Zalzalah","Al-Adiyat","Al-Qariah","At-Takathur","Al-Asr","Al-Humazah","Al-Fil","Quraysh","Al-Maun","Al-Kawthar","Al-Kafirun","An-Nasr","Al-Masad","Al-Ikhlas","Al-Falaq","An-Nas"];
+let index=0;
+const audio=document.getElementById('audio');
+const surahName=document.getElementById('surahName');
+const progressBar=document.getElementById('progressBar');
+function loadSurah(){
+  audio.src=`https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/${(index+1).toString().padStart(3,'0')}.mp3`;
+  surahName.innerText=`Surah ${index+1}: ${surahs[index]} (Sheikh Mishari Rashid Alafasy)`;
+  audio.load();
+}
+function playSurah(){loadSurah();audio.play().catch(err=>console.log('Tap Play button',err));}
+function next(){index=(index+1)%surahs.length;loadSurah();audio.play();}
+function prev(){index=(index-1+surahs.length)%surahs.length;loadSurah();audio.play();}
+audio.addEventListener('timeupdate',()=>{progressBar.value=(audio.currentTime/audio.duration)*100||0});
+progressBar.addEventListener('input',()=>{audio.currentTime=(progressBar.value/100)*audio.duration});
+audio.onended=next;
+loadSurah();
+</script></body>
+</html>
